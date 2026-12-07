@@ -7,7 +7,7 @@ plugins {
     kotlin("jvm") version "2.5.0" apply false
     id("com.gradle.plugin-publish") version "2.2.1" apply false
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
-    id("org.jmailen.kotlinter") version "5.7.0"
+    id("org.jmailen.kotlinter") version "5.7.1"
     id("com.github.ben-manes.versions") version "0.67.0"
 }
 
