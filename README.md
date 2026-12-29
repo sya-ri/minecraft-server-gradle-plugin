@@ -1,120 +1,39 @@
 # minecraft-server-gradle-plugin
 
-[![Pre Merge Checks](https://github.com/sya-ri/minecraft-server-gradle-plugin/workflows/Pre%20Merge%20Checks/badge.svg)](https://github.com/sya-ri/minecraft-server-gradle-plugin/actions?query=workflow%3A%22Pre+Merge+Checks%22)
+[![Pre Merge Checks](https://github.com/sya-ri/minecraft-server-gradle-plugin/actions/workflows/pre-merge.yaml/badge.svg)](https://github.com/sya-ri/minecraft-server-gradle-plugin/actions/workflows/pre-merge.yaml)
 [![License](https://img.shields.io/github/license/sya-ri/minecraft-server-gradle-plugin.svg)](LICENSE)
-![Language](https://img.shields.io/github/languages/top/sya-ri/minecraft-server-gradle-plugin?color=blue&logo=kotlin)
-[![Gradle Plugin Portal](https://img.shields.io/maven-metadata/v/https/plugins.gradle.org/m2/dev/s7a/gradle/minecraft/server/dev.s7a.gradle.minecraft.server/maven-metadata.xml.svg?colorB=007ec6&label=Gradle%20Plugin%20Portal)](https://plugins.gradle.org/plugin/dev.s7a.gradle.minecraft.server)
+[![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/dev.s7a.gradle.minecraft.server?label=Gradle%20Plugin%20Portal)](https://plugins.gradle.org/plugin/dev.s7a.gradle.minecraft.server)
 
-Launch Minecraft servers using Gradle task. For Bukkit, Spigot, Paper, etc..
+Run a Minecraft server from your Gradle build. [Choose a server JAR](docs/usage.md#choose-a-server-jar) to download or use a local copy. You can also [test your plugin on multiple Paper versions](docs/usage.md#test-a-plugin-on-multiple-paper-versions) with a separate world for each one.
 
-## Installation
+## Run Paper
 
-### build.gradle
+Run your project's Gradle Wrapper with Java 21, the [recommended Java version for Paper 1.21.11](https://docs.papermc.io/paper/getting-started/#requirements).
 
-```groovy
-plugins {
-    id 'dev.s7a.gradle.minecraft.server' version '4.0.2'
-}
-```
-
-### build.gradle.kts
+Apply the plugin and register a `LaunchMinecraftServerTask` for each server you want to run. Add this to `build.gradle.kts` or use the [Groovy example for `build.gradle`](docs/usage.md#use-groovy).
 
 ```kotlin
+import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask
+import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask.JarUrl
+
 plugins {
     id("dev.s7a.gradle.minecraft.server") version "4.0.2"
 }
-```
 
-## Options
-
-| Name            | Default                 | Description                                                                             |
-|-----------------|-------------------------|-----------------------------------------------------------------------------------------|
-| jarUrl          | **Required**️           | URL to Download the .jar                                                                |
-| jarName         | `server.jar`            | Jar File Name After Download                                                            |
-| serverDirectory | `build/MinecraftServer` | Working Directory                                                                       |
-| jvmArgument     | `[]`                    | [Java Options](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/java.html) |
-| serverArgument  | `[]`                    | [Server Options](https://www.spigotmc.org/wiki/start-up-parameters/)                    |
-| nogui           | `true`                  | Without Vanilla GUI                                                                     |
-| agreeEula       | `false`                 | Agree to the Minecraft EULA                                                             |
-
-## Example
-
-> [!WARNING]
-> This plugin doesn't have a default task. So you have to define it yourself.
-
-### Simple usage
-
-#### build.gradle.kts
-
-```kotlin
-task<LaunchMinecraftServerTask>("launchMinecraftServer") {
-    jarUrl.set(JarUrl.Paper("1.19.2"))
-    agreeEula.set(true)
+tasks.register<LaunchMinecraftServerTask>("launchMinecraftServer") {
+    jarUrl.set(JarUrl.Paper("1.21.11"))
 }
 ```
 
-### For testing a plugin
+Check that `launchMinecraftServer` appears under **Minecraft tasks**, then run it. The launch task needs access to the Gradle project at execution time, so disable the configuration cache for that command.
 
-#### build.gradle.kts
-
-```kotlin
-task<LaunchMinecraftServerTask>("testPlugin") {
-    dependsOn("build")
-
-    doFirst {
-        copy {
-            from(layout.buildDirectory.asFile.get().resolve("libs/${project.name}.jar"))
-            into(layout.buildDirectory.asFile.get().resolve("MinecraftServer/plugins"))
-        }
-    }
-
-    jarUrl.set(JarUrl.Paper("1.19.2"))
-    agreeEula.set(true)
-}
+```sh
+./gradlew tasks --group minecraft
+./gradlew --no-configuration-cache launchMinecraftServer
 ```
 
-### For testing a multi-version supporting plugin
+On the first run, Paper writes `build/MinecraftServer/eula.txt` and stops. Read the [Minecraft EULA](https://www.minecraft.net/en-us/eula). If you agree, change `eula=false` to `eula=true` in that file and repeat the launch command.
 
-#### build.gradle.kts
+When Paper prints `Done`, you can join at `localhost`. Type `stop` in the console to save the world and shut down.
 
-```kotlin
-listOf(
-    "8" to "1.8.8",
-    "9" to "1.9.4",
-    "10" to "1.10.2",
-    "11" to "1.11.2",
-    "12" to "1.12.2",
-    "13" to "1.13.2",
-    "14" to "1.14.4",
-    "15" to "1.15.2",
-    "16" to "1.16.5",
-    "17" to "1.17.1",
-    "18" to "1.18.2",
-    "19" to "1.19.4",
-    "20" to "1.20.4"
-).forEach { (name, version) ->
-    task<LaunchMinecraftServerTask>("testPlugin$name") {
-        dependsOn("build")
-
-        doFirst {
-            copy {
-                from(layout.buildDirectory.asFile.get().resolve("libs/${project.name}.jar"))
-                into(layout.buildDirectory.asFile.get().resolve("MinecraftServer$name/plugins"))
-            }
-        }
-
-        serverDirectory.set(layout.buildDirectory.asFile.get().resolve("MinecraftServer$name").absolutePath)
-        jarUrl.set(JarUrl.Paper(version))
-        agreeEula.set(true)
-    }
-}
-```
-
-## Supported `JarUrl`
-
-- Paper
-- Velocity
-- Waterfall
-- Fabric
-- Mohist
-- LocalFile
+In a Java project, `./gradlew clean` deletes the default server directory, including worlds. To keep your data, [set `serverDirectory` outside the build directory](docs/usage.md#configure-the-server).
