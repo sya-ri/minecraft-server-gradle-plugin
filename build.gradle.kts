@@ -8,7 +8,7 @@ plugins {
     kotlin("jvm") version "2.5.0" apply false
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("org.jmailen.kotlinter") version "6.0.0"
-    id("com.github.ben-manes.versions") version "0.67.0"
+    id("io.github.ben-manes.versions") version "0.67.0"
 }
 
 allprojects {

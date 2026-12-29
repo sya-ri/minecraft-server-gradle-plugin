@@ -14,6 +14,7 @@ import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.options.Option
 import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 import java.io.FileNotFoundException
 import java.net.URL
@@ -29,6 +30,7 @@ import javax.inject.Inject
  * ```
  */
 @Suppress("unused")
+@DisableCachingByDefault(because = "Running the server updates live world data in the server directory.")
 abstract class LaunchMinecraftServerTask
     @Inject
     constructor(
