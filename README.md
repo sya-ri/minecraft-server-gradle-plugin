@@ -8,7 +8,7 @@ Run a Minecraft server from Gradle. The launch task can [download a server JAR o
 
 ## Run Paper
 
-Run Gradle with [Java 21 for Paper 1.21.11](https://docs.papermc.io/paper/getting-started/#requirements). The plugin has no default launch task. Register one per server using either Kotlin or Groovy.
+Run Gradle with [Java 25 for Paper 26.3](https://docs.papermc.io/paper/getting-started/#requirements). The plugin has no default launch task. Register one per server using either Kotlin or Groovy.
 
 ### Kotlin DSL
 
@@ -23,7 +23,7 @@ plugins {
 }
 
 tasks.register<LaunchMinecraftServerTask>("launchMinecraftServer") {
-    jarUrl.set(JarUrl.Paper("1.21.11"))
+    jarUrl.set(JarUrl.Paper("26.3"))
 }
 ```
 
@@ -40,7 +40,7 @@ plugins {
 }
 
 tasks.register('launchMinecraftServer', LaunchMinecraftServerTask) {
-    jarUrl.set(JarUrl.@Companion.Paper('1.21.11', 'server:default'))
+    jarUrl.set(JarUrl.@Companion.Paper('26.3', 'server:default'))
 }
 ```
 
@@ -72,7 +72,7 @@ plugins {
     id("dev.s7a.gradle.minecraft.server") version "4.0.2"
 }
 
-listOf("1.21.8", "1.21.11").forEach { version ->
+listOf("26.2", "26.3").forEach { version ->
     val suffix = version.replace('.', '_')
     val serverDir = layout.buildDirectory.dir("paper/$version")
     val stagePlugin = tasks.register<Copy>("stagePlugin$suffix") {
@@ -91,9 +91,9 @@ listOf("1.21.8", "1.21.11").forEach { version ->
 
 The fixed name `test-plugin.jar` lets each build replace the previous copy. If you package dependencies with `shadowJar`, use `from(tasks.named("shadowJar"))` in place of `from(tasks.jar)`.
 
-1. Run `./gradlew stagePlugin1_21_8` to check the copy. Look for `build/paper/1.21.8/plugins/test-plugin.jar`.
-2. Run `./gradlew --no-configuration-cache testPlugin1_21_8` to build, copy and start Paper. Follow the [first launch steps](#start-the-server) in `build/paper/1.21.8/`. Enter `plugins` in the server console to check that your plugin is enabled.
-3. Type `stop` before running `./gradlew --no-configuration-cache testPlugin1_21_11`. Both servers use the same port by default. Each has its own `eula.txt`.
+1. Run `./gradlew stagePlugin26_2` to check the copy. Look for `build/paper/26.2/plugins/test-plugin.jar`.
+2. Run `./gradlew --no-configuration-cache testPlugin26_2` to build, copy and start Paper. Follow the [first launch steps](#start-the-server) in `build/paper/26.2/`. Enter `plugins` in the server console to check that your plugin is enabled.
+3. Type `stop` before running `./gradlew --no-configuration-cache testPlugin26_3`. Both servers use the same port by default. Each has its own `eula.txt`.
 
 To test just one version, keep only that version in the list.
 
@@ -103,10 +103,10 @@ Pass one of these values to `jarUrl.set(...)` in the launch task.
 
 | Source | Kotlin value |
 | --- | --- |
-| Paper | `JarUrl.Paper("1.21.11")` |
-| Folia | `JarUrl.Folia("1.21.11")` |
-| Velocity | `JarUrl.Velocity("3.4.0-SNAPSHOT")` |
-| Fabric | `JarUrl.Fabric("1.21.11")` |
+| Paper | `JarUrl.Paper("26.3")` |
+| Folia | `JarUrl.Folia("26.3")` |
+| Velocity | `JarUrl.Velocity("4.4.1")` |
+| Fabric | `JarUrl.Fabric("26.4.1")` |
 | Local file | `JarUrl.LocalFile(file("servers/spigot.jar"))` |
 
 Paper, Folia and Velocity use the highest build number for the requested version and the `server:default` download. Fabric selects a stable loader unless you pass a loader version as the second argument.

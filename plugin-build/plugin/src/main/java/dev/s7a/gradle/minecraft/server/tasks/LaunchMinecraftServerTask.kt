@@ -24,7 +24,7 @@ import javax.inject.Inject
 /**
  * ```kotlin
  * task<LaunchMinecraftServerTask>("launchServer") {
- *     jarUrl.set(JarUrl.Paper("1.19.2"))
+ *     jarUrl.set(JarUrl.Paper("26.3"))
  *     agreeEula.set(true)
  * }
  * ```
@@ -274,7 +274,7 @@ abstract class LaunchMinecraftServerTask
                  * Using [Paper](https://papermc.io) as [jarUrl].
                  *
                  * ```
-                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Paper("1.17.1"))
+                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Paper("26.3"))
                  * ```
                  *
                  * @param version [Paper version](https://fill.papermc.io/v3/projects/paper)
@@ -290,7 +290,7 @@ abstract class LaunchMinecraftServerTask
                  * Using [Folia](https://papermc.io) as [jarUrl].
                  *
                  * ```
-                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Folia("1.20.4"))
+                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Folia("26.3"))
                  * ```
                  *
                  * @param version [Folia version](https://fill.papermc.io/v3/projects/folia)
@@ -306,7 +306,7 @@ abstract class LaunchMinecraftServerTask
                  * Using [Velocity](https://papermc.io) as [jarUrl].
                  *
                  * ```
-                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Velocity("3.1.2-SNAPSHOT"))
+                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Velocity("4.4.1"))
                  * ```
                  *
                  * @param version [Velocity version](https://fill.papermc.io/v3/projects/velocity).
@@ -339,7 +339,7 @@ abstract class LaunchMinecraftServerTask
                  * Using [Fabric](https://fabricmc.net) as [jarUrl].
                  *
                  * ```
-                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Fabric("1.19.2", "0.14.11"))
+                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Fabric("26.4.1", "0.20.1"))
                  * ```
                  *
                  * @param minecraftVersion [Minecraft version](https://meta.fabricmc.net/v2/versions/game).
@@ -375,7 +375,7 @@ abstract class LaunchMinecraftServerTask
                  * Using [Fabric](https://fabricmc.net) as [jarUrl].
                  *
                  * ```
-                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Fabric("1.19.2"))
+                 * jarUrl.set(LaunchMinecraftServerTask.JarUrl.Fabric("26.4.1"))
                  * ```
                  *
                  * @param minecraftVersion [Minecraft version](https://meta.fabricmc.net/v2/versions/game).

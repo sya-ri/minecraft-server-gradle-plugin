@@ -17,9 +17,8 @@ allprojects {
         mavenCentral()
     }
 
-    tasks.withType<JavaCompile> {
-        targetCompatibility = "1.8"
-        sourceCompatibility = "1.8"
+    tasks.withType<JavaCompile>().configureEach {
+        options.release.set(8)
     }
 
     tasks.withType<KotlinCompile> {
@@ -53,7 +52,7 @@ tasks.withType<DependencyUpdatesTask> {
     }
 }
 
-fun isNonStable(version: String) = "^[0-9,.v-]+(-r)?$".toRegex().matches(version).not()
+fun isNonStable(version: String) = !version.endsWith("-stable") && !version.matches("^[0-9,.v-]+(-r)?$".toRegex())
 
 tasks.register("clean", Delete::class.java) {
     delete(

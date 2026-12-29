@@ -1,5 +1,6 @@
 import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask
 import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask.JarUrl
+import org.gradle.api.attributes.java.TargetJvmVersion
 
 plugins {
     java
@@ -7,16 +8,20 @@ plugins {
 }
 
 repositories {
-    maven(url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
-    maven(url = "https://maven.elmakers.com/repository") // For net.md-5:bungeecord-chat:1.8-SNAPSHOT
+    maven(url = "https://repo.papermc.io/repository/maven-public/")
+}
+
+// Paper supplies the API at runtime. Keep the example compatible with the older servers below.
+configurations.compileClasspath {
+    attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
 }
 
 dependencies {
-    compileOnly("org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.278-stable")
 }
 
 tasks.register<LaunchMinecraftServerTask>("launchMinecraftServer") {
-    jarUrl.set(JarUrl.Paper("1.19.2"))
+    jarUrl.set(JarUrl.Paper("26.3"))
     // agreeEula.set(true)
     agreeEula.set(false)
 }
@@ -31,7 +36,7 @@ tasks.register<LaunchMinecraftServerTask>("testPlugin") {
         }
     }
 
-    jarUrl.set(JarUrl.Paper("1.19.2"))
+    jarUrl.set(JarUrl.Paper("26.3"))
     agreeEula.set(true)
 }
 
@@ -79,6 +84,10 @@ listOf(
     "18" to "1.18.2",
     "19" to "1.19.4",
     "20" to "1.20.4",
+    "21" to "1.21.11",
+    "26_1_2" to "26.1.2",
+    "26_2" to "26.2",
+    "26_3" to "26.3",
 ).forEach { (name, version) ->
     tasks.register<LaunchMinecraftServerTask>("testPlugin$name") {
         dependsOn("build")
