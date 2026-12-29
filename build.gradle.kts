@@ -21,6 +21,10 @@ allprojects {
         options.release.set(8)
     }
 
+    tasks.withType<Detekt>().configureEach {
+        jvmTarget = "1.8"
+    }
+
     tasks.withType<KotlinCompile> {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_1_8)
