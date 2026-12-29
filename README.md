@@ -151,3 +151,7 @@ Run `./gradlew --no-configuration-cache runSpigot`. The task copies the JAR to `
 The task reuses `server.jar` when the resolved URL matches the one in `server.jar.txt`. Replacing a local file at the same path leaves the cached copy unchanged. Switching local paths can also fail if the destination already exists.
 
 Stop the server and move the cached JAR out of the server directory. The next launch copies or downloads it again. Keep the original JAR outside the server directory.
+
+## Check changes to the Gradle plugin
+
+Run `./gradlew preMerge` with JDK 21 for Detekt. The example also needs JDK 25 to compile against the Paper API. If Gradle cannot find that installation, set `JDK25` to its home directory.

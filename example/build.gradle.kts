@@ -11,6 +11,10 @@ repositories {
     maven(url = "https://repo.papermc.io/repository/maven-public/")
 }
 
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
 // Paper supplies the API at runtime. Keep the example compatible with the older servers below.
 configurations.compileClasspath {
     attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
