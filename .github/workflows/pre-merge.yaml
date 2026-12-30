@@ -21,16 +21,28 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
-      - name: Setup java
+      - name: Set up Java 25 for Paper
+        id: paper
         uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
-          java-version: '17'
-      - name: Run Gradle tasks
+          java-version: '25'
+      - name: Set up Java 21 for Detekt
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+      - name: Run Gradle checks
+        env:
+          JDK25: ${{ steps.paper.outputs.path }}
         run: ./gradlew preMerge --continue
       - name: Run the plugin
+        env:
+          JAVA_HOME: ${{ steps.paper.outputs.path }}
         run: ./gradlew launchMinecraftServer
       - name: Run the plugin (2)
+        env:
+          JAVA_HOME: ${{ steps.paper.outputs.path }}
         run: ./gradlew launchMinecraftServer
         if: success()
       - name: Stop Gradle
