@@ -21,7 +21,7 @@ configurations.compileClasspath {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.278-stable")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.279-stable")
 }
 
 tasks.register<LaunchMinecraftServerTask>("launchMinecraftServer") {
